@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 1.1: Introdução e Definição</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Smooth scrolling for anchor links */
+        html { scroll-behavior: smooth; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .correct-answer { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .wrong-answer { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .highlight-box { transition: transform 0.2s; }
+        .highlight-box:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-blue-800 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-globe text-2xl"></i>
+                    <span class="font-bold text-xl tracking-tight">Redes de Computadores</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row gap-8">
+        
+        <!-- Sidebar / Table of Contents -->
+        <aside class="md:w-1/4 flex-shrink-0 relative hidden md:block">
+            <div class="sticky top-24 bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                <h3 class="font-bold text-lg mb-4 text-blue-800 border-b pb-2">Índice da Aula</h3>
+                <ul class="space-y-3 text-sm font-medium text-gray-600">
+                    <li><a href="#intro" class="hover:text-blue-600 transition-colors"><i class="fas fa-play-circle mr-2 w-4"></i>1. Introdução</a></li>
+                    <li><a href="#definicao" class="hover:text-blue-600 transition-colors"><i class="fas fa-book-open mr-2 w-4"></i>1.1 Definição</a></li>
+                    <li><a href="#objetivos" class="hover:text-blue-600 transition-colors"><i class="fas fa-bullseye mr-2 w-4"></i>Objetivos de uma Rede</a></li>
+                    <li><a href="#componentes" class="hover:text-blue-600 transition-colors"><i class="fas fa-cubes mr-2 w-4"></i>Componentes Básicos</a></li>
+                    <li><a href="#exercicios" class="hover:text-blue-600 transition-colors"><i class="fas fa-tasks mr-2 w-4"></i>Exercícios</a></li>
+                    <li><a href="#desafio" class="hover:text-blue-600 transition-colors"><i class="fas fa-trophy mr-2 w-4"></i>Desafio Prático</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="md:w-3/4 space-y-12">
+            
+            <!-- Header section (1. Redes de Comunicação) -->
+            <header id="intro" class="bg-white rounded-2xl shadow-sm border border-gray-200 p-8 fade-in">
+                <h1 class="text-4xl font-extrabold text-gray-900 mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-800 to-indigo-500">1. Redes de Comunicação</h1>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Vivemos em um mundo hiperconectado. Desde a mensagem no WhatsApp que você enviou hoje de manhã, até o sistema de semáforos inteligentes da sua cidade ou o streaming do seu filme favorito à noite — tudo isso só é possível graças às <strong>Redes de Comunicação</strong>. Mas o que exatamente elas são, sob a ótica da tecnologia da informação?
+                </p>
+            </header>
+
+            <!-- 1.1 Definição -->
+            <section id="definicao" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-indigo-100 p-3 rounded-lg text-indigo-700"><i class="fas fa-book-open text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">1.1 A Definição Clássica</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-6 text-gray-700 text-justify">
+                        De forma técnica e direta, uma <strong>rede de computadores</strong> pode ser definida como:
+                    </p>
+
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg shadow-sm mb-6">
+                        <p class="text-blue-900 text-lg italic font-medium text-center">
+                            "Um conjunto de computadores autônomos interconectados por uma única tecnologia, com o objetivo de compartilhar recursos e informações."
+                        </p>
+                    </div>
+
+                    <h4 class="font-bold text-gray-800 mb-4 border-b pb-2">Dissecando a definição:</h4>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="highlight-box bg-gray-50 rounded-lg p-5 border border-gray-200">
+                            <h5 class="font-bold text-indigo-800 mb-2"><i class="fas fa-robot text-gray-500 mr-2"></i>Computadores "Autônomos"</h5>
+                            <p class="text-sm text-gray-700">
+                                Significa que cada dispositivo na rede (seu celular, seu notebook) tem vida própria. Eles processam dados sozinhos, ligam e desligam independentemente. Um não controla ou "escraviza" o hardware do outro à força.
+                            </p>
+                        </div>
+                        
+                        <div class="highlight-box bg-gray-50 rounded-lg p-5 border border-gray-200">
+                            <h5 class="font-bold text-blue-800 mb-2"><i class="fas fa-link text-gray-500 mr-2"></i>"Interconectados"</h5>
+                            <p class="text-sm text-gray-700">
+                                Eles precisam estar ligados uns aos outros através de algum meio físico (um cabo de cobre, fibra óptica) ou meio sem fio (ondas de rádio, Wi-Fi, Bluetooth) para conseguirem trocar mensagens.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Objetivos -->
+            <section id="objetivos" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-teal-100 p-3 rounded-lg text-teal-700"><i class="fas fa-bullseye text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Qual o Objetivo de uma Rede?</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700">
+                        A palavra-chave de qualquer rede é o <strong>Compartilhamento</strong>. Nós criamos redes porque conectar as coisas resolve problemas logísticos e financeiros. Os objetivos principais são:
+                    </p>
+
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-start">
+                            <div class="bg-teal-500 text-white p-2 rounded-full mr-4 shadow-sm mt-1">
+                                <i class="fas fa-print w-4 h-4 flex items-center justify-center"></i>
+                            </div>
+                            <div>
+                                <strong class="text-gray-800 text-lg block">Compartilhamento de Hardware (Recursos Físicos)</strong>
+                                <p class="text-sm text-gray-600 mt-1">Em vez de comprar uma impressora de R$ 2.000 para cada um dos 50 funcionários de um escritório, compramos apenas uma e a conectamos na rede para todos usarem.</p>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start">
+                            <div class="bg-blue-500 text-white p-2 rounded-full mr-4 shadow-sm mt-1">
+                                <i class="fas fa-folder-open w-4 h-4 flex items-center justify-center"></i>
+                            </div>
+                            <div>
+                                <strong class="text-gray-800 text-lg block">Compartilhamento de Informação (Dados)</strong>
+                                <p class="text-sm text-gray-600 mt-1">Sistemas de arquivos na nuvem (Google Drive), bancos de dados de clientes, páginas web. Sem redes, você usaria pendrives o dia todo (a famosa "rede tênis" - andar até o outro PC).</p>
+                            </div>
+                        </li>
+
+                        <li class="flex items-start">
+                            <div class="bg-indigo-500 text-white p-2 rounded-full mr-4 shadow-sm mt-1">
+                                <i class="fas fa-comments w-4 h-4 flex items-center justify-center"></i>
+                            </div>
+                            <div>
+                                <strong class="text-gray-800 text-lg block">Comunicação e Colaboração</strong>
+                                <p class="text-sm text-gray-600 mt-1">E-mails, videoconferências (Zoom, Teams), mensagens instantâneas. A rede aproxima pessoas globalmente em tempo real.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Componentes Básicos -->
+            <section id="componentes" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-purple-100 p-3 rounded-lg text-purple-700"><i class="fas fa-cubes text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Os 4 Ingredientes de uma Rede</h2>
+                </div>
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <p class="mb-4 text-gray-700">
+                        Para que exista uma comunicação bem-sucedida, seja uma simples rede de dois PCs ou a Internet inteira, 4 componentes essenciais precisam estar presentes:
+                    </p>
+
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                        <!-- Host -->
+                        <div class="text-center p-4 border border-gray-100 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                            <div class="text-4xl text-blue-500 mb-3"><i class="fas fa-laptop"></i></div>
+                            <h4 class="font-bold text-gray-800 mb-1">1. Dispositivos Finais</h4>
+                            <p class="text-xs text-gray-600">(Hosts) São os equipamentos que enviam ou recebem os dados: seu celular, PC, Smart TV, Servidor Web.</p>
+                        </div>
+
+                        <!-- Meio -->
+                        <div class="text-center p-4 border border-gray-100 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                            <div class="text-4xl text-teal-500 mb-3"><i class="fas fa-wifi"></i></div>
+                            <h4 class="font-bold text-gray-800 mb-1">2. Meio Físico</h4>
+                            <p class="text-xs text-gray-600">A "estrada" por onde os dados viajam: cabos de rede (cobre), fibra óptica ou o próprio ar (wireless).</p>
+                        </div>
+
+                        <!-- Intermediários -->
+                        <div class="text-center p-4 border border-gray-100 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                            <div class="text-4xl text-purple-500 mb-3"><i class="fas fa-route"></i></div>
+                            <h4 class="font-bold text-gray-800 mb-1">3. Intermediários</h4>
+                            <p class="text-xs text-gray-600">Os "guardas de trânsito". Equipamentos de infraestrutura como Switches e Roteadores que direcionam a mensagem.</p>
+                        </div>
+
+                        <!-- Protocolo -->
+                        <div class="text-center p-4 border border-gray-100 bg-gray-50 rounded-xl hover:shadow-md transition-shadow">
+                            <div class="text-4xl text-indigo-500 mb-3"><i class="fas fa-handshake"></i></div>
+                            <h4 class="font-bold text-gray-800 mb-1">4. Protocolos</h4>
+                            <p class="text-xs text-gray-600">A "língua e as regras" da conversa. Softwares e regras (como TCP/IP, HTTP) que garantem que todos se entendam.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Divider -->
+            <hr class="border-gray-300 border-2 border-dashed">
+
+            <!-- Exercícios de Fixação -->
+            <section id="exercicios" class="scroll-mt-24 fade-in">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-blue-600 p-3 rounded-lg text-white"><i class="fas fa-tasks text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Exercícios de Fixação</h2>
+                </div>
+                
+                <div class="space-y-6" id="quiz-container">
+                    
+                    <!-- Questão 1 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">1. De acordo com a definição clássica, o que caracteriza os computadores de uma rede como "autônomos"?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">A) Eles dependem de um computador central (Mainframe) para poderem ligar e processar qualquer cálculo mínimo.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">B) Eles não precisam de energia elétrica, operando apenas por baterias autônomas.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, true, 'Exato! A autonomia significa que o computador tem capacidade própria de processamento e não é apenas um monitor "escravo" (terminal burro) controlado à força por outro equipamento.')">C) Cada dispositivo possui capacidade própria de processamento, não sendo controlado ou forçado a funcionar por outro computador da rede.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">D) Eles conseguem se conectar à internet sozinhos sem usar nenhum meio físico ou sem fio.</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 2 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">2. Qual é o principal motivo e objetivo pelo qual o ser humano constrói e investe dinheiro em redes de computadores?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, true, 'Correto! Compartilhamento é a palavra-chave. Redes existem para compartilhar hardware caro, dividir arquivos rapidamente e permitir comunicação remota.')">A) Para o compartilhamento de recursos (hardware e software) e comunicação rápida e eficiente.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">B) Exclusivamente para navegar nas redes sociais e consumir conteúdo de vídeo.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">C) Para aumentar o poder de refrigeração e gastar a bateria dos dispositivos mais rápido.</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">D) Para isolar os computadores do mundo exterior, garantindo 100% de segurança contra vírus.</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                    <!-- Questão 3 -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 quiz-question">
+                        <h4 class="font-bold text-lg text-gray-800 mb-4">3. Qual dos itens abaixo NÃO é considerado um dos 4 ingredientes/componentes essenciais para formar uma rede funcional?</h4>
+                        <div class="space-y-2">
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">A) Meio Físico (ex: cabos ou ar)</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">B) Protocolos (regras de comunicação)</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, false)">C) Dispositivos Finais (ex: Computadores e celulares)</button>
+                            <button class="w-full text-left p-3 border rounded-lg hover:bg-blue-50 transition-colors" onclick="checkAnswer(this, true, 'Perfeito! Uma rede pode funcionar perfeitamente sem mouse e teclado (como servidores em data centers). Eles são periféricos de entrada do usuário, não componentes da rede.')">D) Periféricos de entrada obrigatórios (ex: Mouse e Teclado em todos os nós)</button>
+                        </div>
+                        <div class="mt-4 hidden p-3 rounded-lg text-sm feedback-div"></div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Desafio Prático -->
+            <section id="desafio" class="scroll-mt-24 fade-in mb-12">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="bg-gradient-to-r from-blue-500 to-indigo-600 p-3 rounded-lg text-white shadow-md"><i class="fas fa-lightbulb text-xl"></i></div>
+                    <h2 class="text-3xl font-bold text-gray-800">Desafio Prático: A Era do Pendrive</h2>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg border border-blue-200 overflow-hidden">
+                    <div class="bg-blue-50 p-6 border-b border-blue-100">
+                        <h3 class="font-bold text-xl text-blue-900 mb-3">Cenário: Escritório de Contabilidade "Old School"</h3>
+                        <p class="text-gray-700 mb-4">
+                            Você foi contratado para modernizar o escritório de contabilidade do Sr. Carlos. Hoje, ele tem 5 funcionários com 5 computadores independentes (não estão em rede). 
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 text-sm text-gray-800 bg-white p-4 rounded border border-blue-200 mb-4">
+                            <li>Há apenas uma impressora ligada via cabo USB no PC do João. Se Maria precisa imprimir, ela passa o arquivo para um pendrive, anda até a mesa do João, interrompe o trabalho dele e imprime.</li>
+                            <li>A planilha de clientes fica no computador de Carlos. Todo fim de dia, ele faz uma cópia num pendrive e passa na mesa de cada funcionário para atualizar os computadores deles.</li>
+                        </ul>
+                        <p class="text-gray-700 font-bold">Responda mentalmente:</p>
+                        <p class="text-gray-700 text-sm">Se você instalar um Switch básico de R$ 100,00 e ligar os computadores com cabos, quais dos "Objetivos de Redes" você resolveu imediatamente e como a rotina da empresa mudará?</p>
+                    </div>
+                    
+                    <div class="p-6 bg-white">
+                        <p class="text-sm text-gray-500 mb-3"><i class="fas fa-pencil-alt mr-2"></i>Pense nos benefícios da rede (recursos físicos e lógicos) e formule seu argumento de venda para o Sr. Carlos. Depois veja a sugestão do consultor.</p>
+                        <button onclick="toggleSolution()" id="btn-solution" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg transition-colors shadow-md">
+                            Ver Análise do Consultor <i class="fas fa-chevron-down ml-2"></i>
+                        </button>
+                        
+                        <div id="solution-panel" class="hidden mt-6 bg-green-50 p-5 rounded-lg border border-green-200 text-sm text-green-900 space-y-4">
+                            <h4 class="font-bold text-green-800 border-b border-green-300 pb-2">O Poder da Rede Básica</h4>
+                            <div>
+                                <strong>1. Compartilhamento de Hardware (Impressora):</strong><br>
+                                Com a rede, a impressora ligada ao PC do João (ou diretamente no switch, se for de rede) pode ser acessada por todos. A Maria poderá clicar em "Imprimir" da sua própria mesa, sem interromper o João e sem usar pendrives.
+                            </div>
+                            <div>
+                                <strong>2. Compartilhamento de Dados (A Planilha):</strong><br>
+                                O Sr. Carlos pode criar uma "Pasta Compartilhada" na rede. Todos os 5 funcionários abrirão o <em>mesmo</em> arquivo simultaneamente pela rede. Não haverá mais pendrives passando de mão em mão, nem risco de alguém trabalhar em uma versão desatualizada da planilha.
+                            </div>
+                            <div>
+                                <strong>Conclusão:</strong> Um investimento irrisório em cabos e um switch central elimina gargalos de produtividade, economiza tempo e garante a integridade dos dados da empresa. Essa é a essência fundamental das Redes de Computadores!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 text-center mt-12">
+        <p class="text-gray-400 text-sm">&copy; Aula Interativa de Redes de Computadores - Criado para fins educacionais.</p>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Check quiz answers
+        function checkAnswer(buttonElement, isCorrect, explanation = '') {
+            const container = buttonElement.closest('.quiz-question');
+            const buttons = container.querySelectorAll('button');
+            const feedback = container.querySelector('.feedback-div');
+            
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-blue-50');
+                btn.classList.add('cursor-not-allowed', 'opacity-50');
+            });
+
+            buttonElement.classList.remove('opacity-50');
+            if (isCorrect) {
+                buttonElement.classList.add('correct-answer', 'font-bold');
+                feedback.innerHTML = `<strong><i class="fas fa-check-circle text-green-600 mr-2"></i> Correto!</strong> ${explanation}`;
+                feedback.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200', 'block');
+                feedback.classList.remove('hidden');
+            } else {
+                buttonElement.classList.add('wrong-answer', 'font-bold');
+                
+                buttons.forEach(btn => {
+                    if(btn.getAttribute('onclick').includes('true')) {
+                       btn.classList.remove('opacity-50');
+                       btn.classList.add('border-green-500', 'border-2');
+                    }
+                });
+
+                feedback.innerHTML = `<strong><i class="fas fa-times-circle text-red-600 mr-2"></i> Incorreto.</strong> Reveja o conceito na seção acima.`;
+                feedback.classList.add('bg-red-50', 'text-red-800', 'border', 'border-red-200', 'block');
+                feedback.classList.remove('hidden');
+            }
+        }
+
+        // Toggle Challenge Solution
+        function toggleSolution() {
+            const panel = document.getElementById('solution-panel');
+            const btn = document.getElementById('btn-solution');
+            
+            if (panel.classList.contains('hidden')) {
+                panel.classList.remove('hidden');
+                panel.classList.add('fade-in');
+                btn.innerHTML = 'Ocultar Análise <i class="fas fa-chevron-up ml-2"></i>';
+                btn.classList.replace('bg-blue-600', 'bg-gray-500');
+                btn.classList.replace('hover:bg-blue-700', 'hover:bg-gray-600');
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('fade-in');
+                btn.innerHTML = 'Ver Análise do Consultor <i class="fas fa-chevron-down ml-2"></i>';
+                btn.classList.replace('bg-gray-500', 'bg-blue-600');
+                btn.classList.replace('hover:bg-gray-600', 'hover:bg-blue-700');
+            }
+        }
+    </script>
+</body>
+</html>
